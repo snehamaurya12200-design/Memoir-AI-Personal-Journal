@@ -1,0 +1,309 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable hardened helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidCategory(cat) {
+      return cat is string && cat in ['Personal', 'Education', 'Work', 'Projects', 'Ideas', 'Important'];
+    }
+
+    function isValidTagList(tags) {
+      return tags is list && tags.size() <= 10 && (tags.size() == 0 || (tags[0] is string && tags[0].size() <= 40));
+    }
+
+    // --- Entity Validation Blueprints (no existing()/diff() inside helpers) ---
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'email', 'displayName', 'bio', 'photoURL',
+          'aiSuggestionsEnabled', 'storeChatHistory', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'email', 'displayName', 'bio', 'photoURL',
+          'aiSuggestionsEnabled', 'storeChatHistory', 'createdAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.bio is string && data.bio.size() <= 400
+        && data.photoURL is string && data.photoURL.size() <= 500
+        && data.aiSuggestionsEnabled is bool
+        && data.storeChatHistory is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMemory(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'title', 'description', 'category', 'tags',
+          'lastAccessedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'title', 'description', 'category', 'tags',
+          'lastAccessedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.description is string && data.description.size() >= 1 && data.description.size() <= 6000
+        && isValidCategory(data.category)
+        && isValidTagList(data.tags)
+        && data.lastAccessedAt is timestamp
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDocumentRecord(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'name', 'mimeType', 'sizeBytes', 'pageCount',
+          'chunkCount', 'summary', 'contentPreview', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'name', 'mimeType', 'sizeBytes', 'pageCount',
+          'chunkCount', 'summary', 'contentPreview', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 240
+        && data.mimeType is string && data.mimeType in ['application/pdf', 'text/plain']
+        && data.sizeBytes is int && data.sizeBytes >= 0 && data.sizeBytes <= 15728640
+        && data.pageCount is int && data.pageCount >= 0 && data.pageCount <= 500
+        && data.chunkCount is int && data.chunkCount >= 0 && data.chunkCount <= 60
+        && data.summary is string && data.summary.size() <= 1200
+        && data.contentPreview is string && data.contentPreview.size() <= 2000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDocumentChunk(data, userId, docId) {
+      return data.keys().hasAll(['ownerId', 'docId', 'chunkIndex', 'text', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'docId', 'chunkIndex', 'text', 'createdAt'])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.docId is string && data.docId == docId && isValidId(data.docId)
+        && data.chunkIndex is int && data.chunkIndex >= 0 && data.chunkIndex <= 60
+        && data.text is string && data.text.size() >= 1 && data.text.size() <= 2500
+        && data.createdAt is timestamp;
+    }
+
+    function isValidConversation(data, userId) {
+      return data.keys().hasAll(['ownerId', 'title', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'title', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidChatMessage(data, userId, convId) {
+      return data.keys().hasAll([
+          'ownerId', 'conversationId', 'role', 'content',
+          'foundInKnowledge', 'citations', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'conversationId', 'role', 'content',
+          'foundInKnowledge', 'citations', 'createdAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.conversationId is string && data.conversationId == convId && isValidId(data.conversationId)
+        && data.role is string && data.role in ['user', 'assistant']
+        && data.content is string && data.content.size() >= 1 && data.content.size() <= 12000
+        && data.foundInKnowledge is bool
+        && data.citations is list && data.citations.size() <= 12
+        && (data.citations.size() == 0 || data.citations[0] is map)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidMemorySuggestion(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'title', 'description', 'category', 'tags',
+          'reason', 'sourceNotePreview', 'containsSensitiveInfo',
+          'sensitivityNote', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'title', 'description', 'category', 'tags',
+          'reason', 'sourceNotePreview', 'containsSensitiveInfo',
+          'sensitivityNote', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.description is string && data.description.size() >= 1 && data.description.size() <= 4000
+        && isValidCategory(data.category)
+        && isValidTagList(data.tags)
+        && data.reason is string && data.reason.size() <= 500
+        && data.sourceNotePreview is string && data.sourceNotePreview.size() <= 300
+        && data.containsSensitiveInfo is bool
+        && data.sensitivityNote is string && data.sensitivityNote.size() <= 400
+        && data.status is string && data.status in ['pending', 'approved', 'dismissed']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection Match Rules ---
+    match /users/{userId} {
+      // No root user doc reads/writes; PII is isolated in profile/info
+      allow read, write: if false;
+
+      match /profile/{profileId} {
+        allow get: if isOwner(userId) && isValidId(profileId) && profileId == 'info';
+        allow list: if false;
+        allow create: if isOwner(userId)
+          && isValidId(profileId)
+          && profileId == 'info'
+          && isValidUserProfile(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isOwner(userId)
+          && isValidId(profileId)
+          && profileId == 'info'
+          && isValidUserProfile(incoming(), userId)
+          && incoming().uid == existing().uid
+          && incoming().email == existing().email
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName', 'bio', 'photoURL', 'aiSuggestionsEnabled', 'storeChatHistory', 'updatedAt'
+          ]);
+        allow delete: if isOwner(userId) && isValidId(profileId) && profileId == 'info';
+      }
+
+      match /memories/{memoryId} {
+        allow get: if isOwner(userId) && isValidId(memoryId);
+        allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isOwner(userId)
+          && isValidId(memoryId)
+          && isValidMemory(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isOwner(userId)
+          && isValidId(memoryId)
+          && isValidMemory(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && (
+            (incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'category', 'tags', 'updatedAt'])
+              && incoming().updatedAt == request.time) ||
+            (incoming().diff(existing()).affectedKeys().hasOnly(['lastAccessedAt'])
+              && incoming().lastAccessedAt == request.time) ||
+            (incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'category', 'tags', 'lastAccessedAt', 'updatedAt'])
+              && incoming().updatedAt == request.time
+              && incoming().lastAccessedAt == request.time)
+          );
+        allow delete: if isOwner(userId) && isValidId(memoryId);
+      }
+
+      match /documents/{docId} {
+        allow get: if isOwner(userId) && isValidId(docId);
+        allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isOwner(userId)
+          && isValidId(docId)
+          && isValidDocumentRecord(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isOwner(userId)
+          && isValidId(docId)
+          && isValidDocumentRecord(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['summary', 'name', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(docId);
+
+        match /chunks/{chunkId} {
+          allow get: if isOwner(userId) && isValidId(docId) && isValidId(chunkId)
+            && get(/databases/$(database)/documents/users/$(userId)/documents/$(docId)).data.ownerId == request.auth.uid;
+          allow list: if isOwner(userId) && isValidId(docId) && existing().ownerId == request.auth.uid;
+          allow create: if isOwner(userId)
+            && isValidId(docId)
+            && isValidId(chunkId)
+            && isValidDocumentChunk(incoming(), userId, docId)
+            && incoming().createdAt == request.time
+            && getAfter(/databases/$(database)/documents/users/$(userId)/documents/$(docId)).data.ownerId == request.auth.uid;
+          allow update: if false;
+          allow delete: if isOwner(userId) && isValidId(docId) && isValidId(chunkId);
+        }
+      }
+
+      match /conversations/{convId} {
+        allow get: if isOwner(userId) && isValidId(convId);
+        allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isOwner(userId)
+          && isValidId(convId)
+          && isValidConversation(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isOwner(userId)
+          && isValidId(convId)
+          && isValidConversation(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(convId);
+
+        match /messages/{msgId} {
+          allow get: if isOwner(userId) && isValidId(convId) && isValidId(msgId)
+            && get(/databases/$(database)/documents/users/$(userId)/conversations/$(convId)).data.ownerId == request.auth.uid;
+          allow list: if isOwner(userId) && isValidId(convId) && existing().ownerId == request.auth.uid;
+          allow create: if isOwner(userId)
+            && isValidId(convId)
+            && isValidId(msgId)
+            && isValidChatMessage(incoming(), userId, convId)
+            && incoming().createdAt == request.time
+            && getAfter(/databases/$(database)/documents/users/$(userId)/conversations/$(convId)).data.ownerId == request.auth.uid;
+          allow update: if false;
+          allow delete: if isOwner(userId) && isValidId(convId) && isValidId(msgId);
+        }
+      }
+
+      match /suggestions/{suggestionId} {
+        allow get: if isOwner(userId) && isValidId(suggestionId);
+        allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isOwner(userId)
+          && isValidId(suggestionId)
+          && isValidMemorySuggestion(incoming(), userId)
+          && incoming().status == 'pending'
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isOwner(userId)
+          && isValidId(suggestionId)
+          && isValidMemorySuggestion(incoming(), userId)
+          && existing().status == 'pending'
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            (incoming().status in ['approved', 'dismissed']
+              && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])) ||
+            (incoming().status == 'pending'
+              && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'category', 'tags', 'updatedAt']))
+          );
+        allow delete: if isOwner(userId) && isValidId(suggestionId);
+      }
+    }
+  }
+}

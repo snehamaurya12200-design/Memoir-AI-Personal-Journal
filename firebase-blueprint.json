@@ -1,0 +1,381 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private user account profile and privacy preferences for Memoir AI.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "aiSuggestionsEnabled": {
+          "type": "boolean"
+        },
+        "storeChatHistory": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "bio",
+        "photoURL",
+        "aiSuggestionsEnabled",
+        "storeChatHistory",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Memory": {
+      "title": "Memory Card",
+      "description": "A structured personal knowledge note saved by the user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6000
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Personal", "Education", "Work", "Projects", "Ideas", "Important"]
+        },
+        "tags": {
+          "type": "array",
+          "description": "Up to 10 short topic tags."
+        },
+        "lastAccessedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "description",
+        "category",
+        "tags",
+        "lastAccessedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DocumentRecord": {
+      "title": "Uploaded Document",
+      "description": "Metadata and summary for an uploaded PDF or TXT document.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": ["application/pdf", "text/plain"]
+        },
+        "sizeBytes": {
+          "type": "integer"
+        },
+        "pageCount": {
+          "type": "integer"
+        },
+        "chunkCount": {
+          "type": "integer"
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "contentPreview": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "mimeType",
+        "sizeBytes",
+        "pageCount",
+        "chunkCount",
+        "summary",
+        "contentPreview",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DocumentChunk": {
+      "title": "Document Chunk",
+      "description": "Extracted readable text segment belonging to an uploaded document.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "docId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chunkIndex": {
+          "type": "integer"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "docId", "chunkIndex", "text", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Assistant Conversation",
+      "description": "A multi-turn conversation thread with the AI Memory Assistant.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "title", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "Assistant Message",
+      "description": "A single message in a conversation with source citations.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "conversationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "foundInKnowledge": {
+          "type": "boolean"
+        },
+        "citations": {
+          "type": "array",
+          "description": "Up to 12 citation objects referencing memories or documents."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "conversationId",
+        "role",
+        "content",
+        "foundInKnowledge",
+        "citations",
+        "createdAt"
+      ]
+    },
+    "MemorySuggestion": {
+      "title": "AI Memory Suggestion",
+      "description": "Candidate memory card extracted from user notes awaiting review.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Personal", "Education", "Work", "Projects", "Ideas", "Important"]
+        },
+        "tags": {
+          "type": "array",
+          "description": "Up to 10 short topic tags."
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "sourceNotePreview": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "containsSensitiveInfo": {
+          "type": "boolean"
+        },
+        "sensitivityNote": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "dismissed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "description",
+        "category",
+        "tags",
+        "reason",
+        "sourceNotePreview",
+        "containsSensitiveInfo",
+        "sensitivityNote",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/profile/{profileId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and privacy settings document (id: info)."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/Memory" },
+      "description": "Owner-scoped saved memory cards."
+    },
+    "/users/{userId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/DocumentRecord" },
+      "description": "Owner-scoped uploaded document metadata and summary."
+    },
+    "/users/{userId}/documents/{docId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/DocumentChunk" },
+      "description": "Extracted readable text chunks for semantic retrieval."
+    },
+    "/users/{userId}/conversations/{convId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Assistant conversation threads."
+    },
+    "/users/{userId}/conversations/{convId}/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Conversation messages with grounded source citations."
+    },
+    "/users/{userId}/suggestions/{suggestionId}": {
+      "schema": { "$ref": "#/entities/MemorySuggestion" },
+      "description": "Pending and reviewed AI memory card suggestions."
+    }
+  }
+}

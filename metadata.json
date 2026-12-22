@@ -1,0 +1,6 @@
+{
+  "name": "Memoir AI",
+  "description": "A personal AI memory assistant to save, organize, upload, semantically search, and chat with your own knowledge.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
