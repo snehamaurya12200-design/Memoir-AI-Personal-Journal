@@ -28,17 +28,17 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
     if (this.state.hasError) {
       return (
         <div className="min-h-screen memoir-canvas-bg flex items-center justify-center p-6">
-          <div className="max-w-md w-full bg-[#F3EEE7] border border-[#A99B8C]/40 rounded-2xl p-8 text-center shadow-[0_18px_44px_-22px_rgba(52,76,59,0.22)]">
-            <h1 className="font-display text-2xl font-medium text-[#344C3B] mb-2">
+          <div className="max-w-md w-full bg-white border border-[#E2E8F0] rounded-3xl p-8 text-center shadow-[0_22px_50px_-24px_rgba(15,23,42,0.16)]">
+            <h1 className="font-display text-2xl font-medium text-[#0F172A] mb-2">
               Something went wrong
             </h1>
-            <p className="text-sm text-[#57524C] mb-6 leading-relaxed">
+            <p className="text-sm text-[#475569] mb-6 leading-relaxed">
               {this.state.message}
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-5 py-2.5 text-sm font-medium text-[#FAF8F4] bg-[#344C3B] hover:bg-[#26392C] rounded-xl transition-colors cursor-pointer"
+              className="px-5 py-2.5 text-sm font-semibold text-white bg-[#1D5CE5] hover:bg-[#1648B8] rounded-xl transition-colors cursor-pointer"
             >
               Reload workspace
             </button>

@@ -27,43 +27,49 @@ const EMPTY_IMAGE = '/src/assets/images/memoir_empty_archive_1797945542543.jpg';
 
 const CATEGORY_SURFACE: Record<
   MemoryCategory,
-  { card: string; label: string; divider: string; hover: string }
+  { card: string; label: string; dot: string; divider: string; hover: string }
 > = {
   Work: {
-    card: 'bg-[#E7EDE5] border-[#879B83]/45 hover:border-[#344C3B]/50',
-    label: 'text-[#344C3B]',
-    divider: 'border-[#879B83]/28',
-    hover: 'hover:bg-[#DCE5D9]/60',
+    card: 'bg-white border-[#E2E8F0] hover:border-[#93C5FD]',
+    label: 'text-[#1D4ED8]',
+    dot: 'bg-[#1D5CE5]',
+    divider: 'border-[#E2E8F0]',
+    hover: 'hover:bg-[#F8FAFC]',
   },
   Projects: {
-    card: 'bg-[#F3EEE7] border-[#A99B8C]/42 hover:border-[#4E634B]/55',
-    label: 'text-[#4E634B]',
-    divider: 'border-[#A99B8C]/28',
-    hover: 'hover:bg-[#E8E0D5]/60',
+    card: 'bg-white border-[#E2E8F0] hover:border-[#5EEAD4]',
+    label: 'text-[#0F766E]',
+    dot: 'bg-[#0F766E]',
+    divider: 'border-[#E2E8F0]',
+    hover: 'hover:bg-[#F8FAFC]',
   },
   Education: {
-    card: 'bg-[#ECE6DC] border-[#A99B8C]/45 hover:border-[#344C3B]/45',
-    label: 'text-[#5B4F43]',
-    divider: 'border-[#A99B8C]/30',
-    hover: 'hover:bg-[#E3DBD0]/65',
+    card: 'bg-white border-[#E2E8F0] hover:border-[#7DD3FC]',
+    label: 'text-[#0369A1]',
+    dot: 'bg-[#0369A1]',
+    divider: 'border-[#E2E8F0]',
+    hover: 'hover:bg-[#F8FAFC]',
   },
   Personal: {
-    card: 'bg-[#F1DFDA] border-[#D5A6A1]/60 hover:border-[#854B45]/45',
-    label: 'text-[#7D4540]',
-    divider: 'border-[#D5A6A1]/40',
-    hover: 'hover:bg-[#EBD2CB]/65',
+    card: 'bg-white border-[#E2E8F0] hover:border-[#FDA4AF]',
+    label: 'text-[#BE123C]',
+    dot: 'bg-[#BE123C]',
+    divider: 'border-[#E2E8F0]',
+    hover: 'hover:bg-[#F8FAFC]',
   },
   Ideas: {
-    card: 'bg-[#F7ECE8] border-[#D5A6A1]/50 hover:border-[#854B45]/45',
-    label: 'text-[#854B45]',
-    divider: 'border-[#D5A6A1]/35',
-    hover: 'hover:bg-[#F1DFDA]/70',
+    card: 'bg-white border-[#E2E8F0] hover:border-[#FCD34D]',
+    label: 'text-[#B45309]',
+    dot: 'bg-[#B45309]',
+    divider: 'border-[#E2E8F0]',
+    hover: 'hover:bg-[#F8FAFC]',
   },
   Important: {
-    card: 'bg-[#EFECE6] border-[#344C3B]/38 hover:border-[#344C3B]/70',
-    label: 'text-[#344C3B]',
-    divider: 'border-[#344C3B]/18',
-    hover: 'hover:bg-[#E4E0D8]/70',
+    card: 'bg-white border-[#CBD5E1] hover:border-[#0F172A]',
+    label: 'text-[#0F172A]',
+    dot: 'bg-[#0F172A]',
+    divider: 'border-[#E2E8F0]',
+    hover: 'hover:bg-[#F8FAFC]',
   },
 };
 
@@ -181,19 +187,19 @@ export function MemoriesView({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl sm:text-4xl font-medium text-[#344C3B] tracking-tight mb-1">
+          <h1 className="font-display text-3xl sm:text-4xl font-medium text-[#0F172A] tracking-tight mb-1">
             Memories
           </h1>
-          <p className="text-sm text-[#57524C]">
+          <p className="text-sm text-[#475569]">
             Organise notes, facts, and ideas—colour-coded by category and searchable by meaning.
           </p>
         </div>
         <button
           type="button"
           onClick={onNewMemory}
-          className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#FAF8F4] bg-[#344C3B] hover:bg-[#26392C] rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-auto shadow-sm"
+          className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#1D5CE5] hover:bg-[#1648B8] rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-auto shadow-[0_8px_18px_-10px_rgba(29,92,229,0.5)]"
         >
-          <Plus className="w-4 h-4 text-[#F1DFDA]" />
+          <Plus className="w-4 h-4 text-[#BFDBFE]" />
           New memory
         </button>
       </div>
@@ -201,10 +207,10 @@ export function MemoriesView({
       {/* Smart Search Bar */}
       <form
         onSubmit={handleSmartSearch}
-        className="bg-[#F3EEE7] border border-[#879B83]/45 focus-within:border-[#344C3B] focus-within:ring-2 focus-within:ring-[#879B83]/30 rounded-2xl p-2 flex flex-col sm:flex-row gap-2 transition-all"
+        className="bg-[#EDF3FF] border border-[#C7DBFF] focus-within:border-[#1D5CE5] focus-within:ring-2 focus-within:ring-[#1D5CE5]/20 rounded-2xl p-2 flex flex-col sm:flex-row gap-2 transition-all"
       >
-        <div className="relative flex-1 bg-[#FAF8F4] rounded-xl">
-          <Search className="w-4 h-4 text-[#4E634B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <div className="relative flex-1 bg-white rounded-xl border border-[#DBEAFE]">
+          <Search className="w-4 h-4 text-[#1D5CE5] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
@@ -213,13 +219,13 @@ export function MemoriesView({
               if (!e.target.value.trim()) setSemanticResults(null);
             }}
             placeholder='Try a natural query like "What did we decide about launch timelines?"'
-            className="w-full pl-10 pr-9 py-2.5 text-sm bg-transparent focus:outline-none text-[#333632] placeholder:text-[#6B5F52]"
+            className="w-full pl-10 pr-9 py-2.5 text-sm bg-transparent focus:outline-none text-[#0F172A] placeholder:text-[#94A3B8]"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={clearSearch}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#6B5F52] hover:text-[#344C3B] cursor-pointer"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#64748B] hover:text-[#0F172A] cursor-pointer"
               aria-label="Clear search"
             >
               <X className="w-4 h-4" />
@@ -229,14 +235,14 @@ export function MemoriesView({
         <button
           type="submit"
           disabled={searching || !searchQuery.trim()}
-          className="px-5 py-2.5 text-sm font-semibold text-[#FAF8F4] bg-[#344C3B] hover:bg-[#26392C] disabled:opacity-45 rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="px-5 py-2.5 text-sm font-semibold text-white bg-[#1D5CE5] hover:bg-[#1648B8] disabled:opacity-45 rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           {searching ? 'Searching…' : 'Smart search'}
         </button>
       </form>
 
       {searchError && (
-        <div className="p-3.5 rounded-xl bg-[#F1DFDA] border border-[#D5A6A1] text-sm text-[#6E3B36]">
+        <div className="p-3.5 rounded-xl bg-[#FFF1F2] border border-[#FECDD3] text-sm text-[#9F1239]">
           {searchError}
         </div>
       )}
@@ -245,27 +251,27 @@ export function MemoriesView({
       {semanticResults && (
         <section className="space-y-4">
           <div className="flex items-center justify-between gap-4">
-            <div className="text-sm text-[#57524C]">
+            <div className="text-sm text-[#475569]">
               Showing{' '}
-              <span className="font-mono tabular-nums font-semibold text-[#344C3B]">
+              <span className="font-mono tabular-nums font-semibold text-[#0F172A]">
                 {semanticResults.length}
               </span>{' '}
               relevant {semanticResults.length === 1 ? 'result' : 'results'}
-              <span className="mx-2 text-[#A99B8C]">·</span>
+              <span className="mx-2 text-[#CBD5E1]">·</span>
               <span>{semanticUsed ? 'Semantic + keyword ranking' : 'Keyword ranking'}</span>
             </div>
             <button
               type="button"
               onClick={clearSearch}
-              className="text-xs font-semibold text-[#344C3B] hover:underline cursor-pointer"
+              className="text-xs font-semibold text-[#1D5CE5] hover:text-[#1648B8] hover:underline cursor-pointer"
             >
               Back to all memories
             </button>
           </div>
 
           {semanticResults.length === 0 ? (
-            <div className="bg-[#F3EEE7] border border-[#A99B8C]/40 rounded-2xl p-8 text-center">
-              <p className="text-sm text-[#57524C]">
+            <div className="bg-white border border-[#E2E8F0] rounded-2xl p-8 text-center">
+              <p className="text-sm text-[#475569]">
                 No saved memories or document excerpts closely matched “{searchQuery}”.
               </p>
             </div>
@@ -288,14 +294,14 @@ export function MemoriesView({
                     }}
                     className={`w-full text-left rounded-2xl p-5 border transition-colors block cursor-pointer ${
                       isDoc
-                        ? 'bg-[#E7EDE5] hover:bg-[#DCE5D9] border-[#879B83]/50'
-                        : 'bg-[#F3EEE7] hover:bg-[#F1DFDA]/60 border-[#A99B8C]/40'
+                        ? 'bg-[#EDF3FF]/60 hover:bg-[#EDF3FF] border-[#C7DBFF]'
+                        : 'bg-white hover:bg-[#F8FAFC] border-[#E2E8F0] hover:border-[#93C5FD]'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-3 text-xs text-[#6B5F52] mb-2">
+                    <div className="flex items-center justify-between gap-3 text-xs text-[#64748B] mb-2">
                       <span>
                         <span
-                          className={`font-semibold ${isDoc ? 'text-[#344C3B]' : 'text-[#854B45]'}`}
+                          className={`font-semibold ${isDoc ? 'text-[#163E96]' : 'text-[#0F766E]'}`}
                         >
                           {isDoc
                             ? 'Document'
@@ -307,21 +313,21 @@ export function MemoriesView({
                         <span className="capitalize">{hit.matchType} match</span>
                       </span>
                       <span className="flex items-center gap-2 shrink-0">
-                        <span className="hidden sm:block w-20 h-1.5 rounded-full bg-[#FAF8F4] overflow-hidden">
+                        <span className="hidden sm:block w-20 h-2 rounded-full bg-[#E2E8F0] overflow-hidden">
                           <span
                             className={`block h-full rounded-full ${
-                              isDoc ? 'bg-[#344C3B]' : 'bg-[#879B83]'
+                              isDoc ? 'bg-[#1D5CE5]' : 'bg-[#0F766E]'
                             }`}
                             style={{ width: `${pct}%` }}
                           />
                         </span>
-                        <span className="font-mono tabular-nums font-medium text-[#344C3B]">
+                        <span className="font-mono tabular-nums font-semibold text-[#0F172A]">
                           {pct}%
                         </span>
                       </span>
                     </div>
-                    <h3 className="text-[15px] font-semibold text-[#333632] mb-1">{hit.title}</h3>
-                    <p className="text-sm text-[#57524C] line-clamp-3 leading-relaxed">
+                    <h3 className="text-[15px] font-semibold text-[#0F172A] mb-1">{hit.title}</h3>
+                    <p className="text-sm text-[#475569] line-clamp-3 leading-relaxed">
                       {hit.snippet}
                     </p>
                   </button>
@@ -338,7 +344,7 @@ export function MemoriesView({
           {/* Recently Accessed Strip */}
           {recentlyAccessed.length > 0 && selectedCategory === 'All' && !searchQuery.trim() && (
             <section className="space-y-3">
-              <h2 className="text-xs font-semibold tracking-wide text-[#6B5F52]">
+              <h2 className="text-xs font-semibold tracking-wide text-[#64748B]">
                 Recently accessed
               </h2>
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -349,17 +355,18 @@ export function MemoriesView({
                       key={mem.id}
                       type="button"
                       onClick={() => onSelectMemory(mem)}
-                      className={`text-left border rounded-xl p-3.5 transition-all cursor-pointer ${style.card}`}
+                      className={`text-left border rounded-xl p-3.5 transition-all cursor-pointer hover:shadow-[0_4px_14px_-6px_rgba(15,23,42,0.08)] ${style.card}`}
                     >
-                      <p className="text-[11px] mb-1 truncate">
+                      <p className="text-[11px] mb-1 truncate flex items-center gap-1.5">
+                        <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${style.dot}`} aria-hidden="true" />
                         <span className={`font-semibold ${style.label}`}>
                           {mem.category === 'Important' ? 'Important info' : mem.category}
-                        </span>{' '}
-                        <span className="text-[#6B5F52] tabular-nums">
+                        </span>
+                        <span className="text-[#64748B] tabular-nums">
                           · {formatRelativeDate(mem.lastAccessedAt)}
                         </span>
                       </p>
-                      <p className="text-sm font-semibold text-[#333632] truncate">{mem.title}</p>
+                      <p className="text-sm font-semibold text-[#0F172A] truncate">{mem.title}</p>
                     </button>
                   );
                 })}
@@ -368,8 +375,8 @@ export function MemoriesView({
           )}
 
           {/* Filter, Sort & View Mode Controls */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#A99B8C]/32 pb-4">
-            <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#EAE3DA] rounded-xl self-start">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#E2E8F0] pb-4">
+            <div className="flex flex-wrap items-center gap-1 p-1 bg-[#F1F5F9] border border-[#E2E8F0] rounded-xl self-start">
               {(['All', ...MEMORY_CATEGORIES] as const).map((cat) => {
                 const active = selectedCategory === cat;
                 const count = categoryCounts[cat] || 0;
@@ -380,15 +387,15 @@ export function MemoriesView({
                     onClick={() => setSelectedCategory(cat)}
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                       active
-                        ? 'bg-[#344C3B] text-[#FAF8F4] shadow-sm'
-                        : 'text-[#57524C] hover:text-[#344C3B] hover:bg-[#FAF8F4]/70'
+                        ? 'bg-white text-[#0F172A] shadow-sm'
+                        : 'text-[#475569] hover:text-[#0F172A] hover:bg-white/60'
                     }`}
                   >
                     <span>{cat}</span>
                     {count > 0 && (
                       <span
                         className={`font-mono tabular-nums text-[10px] ${
-                          active ? 'text-[#F1DFDA]' : 'text-[#6B5F52]'
+                          active ? 'text-[#1D5CE5]' : 'text-[#64748B]'
                         }`}
                       >
                         {count}
@@ -400,7 +407,7 @@ export function MemoriesView({
             </div>
 
             <div className="flex items-center gap-3 self-start lg:self-auto">
-              <div className="flex items-center gap-2 text-xs text-[#57524C]">
+              <div className="flex items-center gap-2 text-xs text-[#475569]">
                 <label htmlFor="sort-memories" className="whitespace-nowrap font-medium">
                   Sort
                 </label>
@@ -408,7 +415,7 @@ export function MemoriesView({
                   id="sort-memories"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortOption)}
-                  className="px-3 py-1.5 text-xs font-semibold bg-[#F3EEE7] border border-[#A99B8C]/42 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#879B83]/35 text-[#344C3B]"
+                  className="px-3 py-1.5 text-xs font-semibold bg-white border border-[#CBD5E1] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D5CE5]/25 focus:border-[#1D5CE5] text-[#0F172A]"
                 >
                   <option value="updated">Recently updated</option>
                   <option value="created">Recently created</option>
@@ -418,7 +425,7 @@ export function MemoriesView({
               </div>
 
               <div
-                className="inline-flex items-center p-0.5 bg-[#EAE3DA] rounded-lg"
+                className="inline-flex items-center p-0.5 bg-[#F1F5F9] border border-[#E2E8F0] rounded-lg"
                 role="group"
                 aria-label="View layout"
               >
@@ -427,8 +434,8 @@ export function MemoriesView({
                   onClick={() => setViewMode('grid')}
                   className={`p-1.5 rounded-md transition-colors cursor-pointer ${
                     viewMode === 'grid'
-                      ? 'bg-[#344C3B] text-[#FAF8F4]'
-                      : 'text-[#57524C] hover:text-[#344C3B]'
+                      ? 'bg-white text-[#1D5CE5] shadow-sm'
+                      : 'text-[#64748B] hover:text-[#0F172A]'
                   }`}
                   aria-label="Grid view"
                   aria-pressed={viewMode === 'grid'}
@@ -440,8 +447,8 @@ export function MemoriesView({
                   onClick={() => setViewMode('list')}
                   className={`p-1.5 rounded-md transition-colors cursor-pointer ${
                     viewMode === 'list'
-                      ? 'bg-[#344C3B] text-[#FAF8F4]'
-                      : 'text-[#57524C] hover:text-[#344C3B]'
+                      ? 'bg-white text-[#1D5CE5] shadow-sm'
+                      : 'text-[#64748B] hover:text-[#0F172A]'
                   }`}
                   aria-label="List view"
                   aria-pressed={viewMode === 'list'}
@@ -458,19 +465,17 @@ export function MemoriesView({
               {[0, 1, 2, 3, 4, 5].map((i) => (
                 <div
                   key={i}
-                  className={`h-44 rounded-2xl animate-pulse ${
-                    i % 3 === 0 ? 'bg-[#E7EDE5]' : i % 3 === 1 ? 'bg-[#F3EEE7]' : 'bg-[#F1DFDA]'
-                  }`}
+                  className="h-44 rounded-2xl bg-[#E2E8F0]/60 animate-pulse"
                 />
               ))}
             </div>
           ) : filteredMemories.length === 0 ? (
-            <div className="bg-[#F3EEE7] border border-[#A99B8C]/40 rounded-3xl overflow-hidden grid md:grid-cols-12 items-stretch">
-              <div className="md:col-span-5 bg-[#E7EDE5] min-h-[220px]">
+            <div className="bg-white border border-[#E2E8F0] rounded-3xl overflow-hidden grid md:grid-cols-12 items-stretch shadow-[0_12px_28px_-20px_rgba(15,23,42,0.12)]">
+              <div className="md:col-span-5 bg-[#F1F5F9] min-h-[220px]">
                 {!emptyImgFailed ? (
                   <img
                     src={EMPTY_IMAGE}
-                    alt="Minimalist beige folder and brass pen on a warm desk"
+                    alt="Minimalist folder and pen on a clean desk"
                     referrerPolicy="no-referrer"
                     onError={() => setEmptyImgFailed(true)}
                     className="w-full h-full object-cover"
@@ -480,12 +485,12 @@ export function MemoriesView({
                 )}
               </div>
               <div className="md:col-span-7 p-8 sm:p-10 flex flex-col justify-center">
-                <h2 className="font-display text-2xl sm:text-3xl font-medium text-[#344C3B] mb-2">
+                <h2 className="font-display text-2xl sm:text-3xl font-medium text-[#0F172A] mb-2">
                   {selectedCategory === 'All' && !searchQuery.trim()
                     ? 'Your memory shelf is ready'
                     : 'No matching memories'}
                 </h2>
-                <p className="text-sm text-[#57524C] leading-relaxed mb-6 max-w-md">
+                <p className="text-sm text-[#475569] leading-relaxed mb-6 max-w-md">
                   {selectedCategory === 'All' && !searchQuery.trim()
                     ? 'Capture decisions, study notes, project plans, or personal references. Every saved card becomes searchable by meaning and available to your AI assistant.'
                     : 'Try clearing your filter or switching to Smart Search to find related notes.'}
@@ -494,16 +499,16 @@ export function MemoriesView({
                   <button
                     type="button"
                     onClick={onNewMemory}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#FAF8F4] bg-[#344C3B] hover:bg-[#26392C] rounded-xl transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#1D5CE5] hover:bg-[#1648B8] rounded-xl transition-colors cursor-pointer"
                   >
-                    <Plus className="w-4 h-4 text-[#F1DFDA]" />
+                    <Plus className="w-4 h-4 text-[#BFDBFE]" />
                     Add first memory
                   </button>
                   {selectedCategory !== 'All' && (
                     <button
                       type="button"
                       onClick={() => setSelectedCategory('All')}
-                      className="px-4 py-2.5 text-sm font-medium text-[#344C3B] bg-[#FAF8F4] hover:bg-[#E7EDE5] border border-[#A99B8C]/40 rounded-xl transition-colors cursor-pointer"
+                      className="px-4 py-2.5 text-sm font-semibold text-[#0F172A] bg-[#F1F5F9] hover:bg-[#E2E8F0] border border-[#CBD5E1] rounded-xl transition-colors cursor-pointer"
                     >
                       Show all categories
                     </button>
@@ -520,12 +525,12 @@ export function MemoriesView({
                 return (
                   <article
                     key={mem.id}
-                    className={`group border rounded-2xl overflow-hidden flex flex-col transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-20px_rgba(38,57,44,0.32)] ${style.card}`}
+                    className={`group border rounded-2xl overflow-hidden flex flex-col transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-16px_rgba(15,23,42,0.14)] ${style.card}`}
                   >
                     {isImportant && (
-                      <div className="px-5 py-2 bg-[#344C3B] text-[#FAF8F4] text-[11px] font-semibold tracking-wide flex items-center justify-between">
+                      <div className="px-5 py-2 bg-[#0F172A] text-white text-[11px] font-semibold tracking-wide flex items-center justify-between">
                         <span>Important information</span>
-                        <span className="font-mono tabular-nums text-[#D5A6A1] font-normal">
+                        <span className="font-mono tabular-nums text-[#93C5FD] font-normal">
                           {formatRelativeDate(mem.createdAt)}
                         </span>
                       </div>
@@ -536,16 +541,17 @@ export function MemoriesView({
                       className="text-left flex-1 p-5 pb-4 cursor-pointer"
                     >
                       {!isImportant && (
-                        <div className="flex items-center gap-2 text-xs text-[#6B5F52] mb-2">
+                        <div className="flex items-center gap-2 text-xs text-[#64748B] mb-2">
+                          <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${style.dot}`} aria-hidden="true" />
                           <span className={`font-semibold ${style.label}`}>{mem.category}</span>
                           <span aria-hidden="true">·</span>
                           <span className="tabular-nums">{formatRelativeDate(mem.createdAt)}</span>
                         </div>
                       )}
-                      <h3 className="text-[15.5px] font-semibold text-[#333632] leading-snug mb-2 line-clamp-2">
+                      <h3 className="text-[15.5px] font-semibold text-[#0F172A] leading-snug mb-2 line-clamp-2">
                         {mem.title}
                       </h3>
-                      <p className="text-sm text-[#57524C] leading-relaxed line-clamp-3">
+                      <p className="text-sm text-[#475569] leading-relaxed line-clamp-3">
                         {mem.description}
                       </p>
                     </button>
@@ -553,7 +559,7 @@ export function MemoriesView({
                     <div
                       className={`px-5 py-3 border-t flex items-center justify-between gap-2 mt-auto ${style.divider}`}
                     >
-                      <span className="text-xs text-[#6B5F52] truncate">
+                      <span className="text-xs text-[#64748B] truncate">
                         {mem.tags.length > 0 ? mem.tags.slice(0, 3).join(' · ') : 'No tags'}
                       </span>
                       <div className="flex items-center gap-1 shrink-0">
@@ -562,14 +568,14 @@ export function MemoriesView({
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteId(null)}
-                              className="px-2 py-1 text-[11px] font-medium text-[#57524C] hover:bg-[#FAF8F4]/70 rounded-md cursor-pointer"
+                              className="px-2 py-1 text-[11px] font-medium text-[#334155] hover:bg-[#F1F5F9] rounded-md cursor-pointer"
                             >
                               Cancel
                             </button>
                             <button
                               type="button"
                               onClick={() => handleDeleteClick(mem)}
-                              className="px-2 py-1 text-[11px] font-semibold text-[#FAF8F4] bg-[#854B45] hover:bg-[#6E3B36] rounded-md cursor-pointer"
+                              className="px-2 py-1 text-[11px] font-semibold text-white bg-[#BE123C] hover:bg-[#9F1239] rounded-md cursor-pointer"
                             >
                               Delete
                             </button>
@@ -579,7 +585,7 @@ export function MemoriesView({
                             <button
                               type="button"
                               onClick={() => onEditMemory(mem)}
-                              className="p-1.5 rounded-md text-[#57524C] hover:text-[#344C3B] hover:bg-[#FAF8F4]/75 transition-colors cursor-pointer"
+                              className="p-1.5 rounded-md text-[#64748B] hover:text-[#1D5CE5] hover:bg-[#EDF3FF] transition-colors cursor-pointer"
                               aria-label={`Edit ${mem.title}`}
                             >
                               <Pencil className="w-3.5 h-3.5" />
@@ -587,7 +593,7 @@ export function MemoriesView({
                             <button
                               type="button"
                               onClick={() => handleDeleteClick(mem)}
-                              className="p-1.5 rounded-md text-[#57524C] hover:text-[#854B45] hover:bg-[#F1DFDA] transition-colors cursor-pointer"
+                              className="p-1.5 rounded-md text-[#64748B] hover:text-[#BE123C] hover:bg-[#FFF1F2] transition-colors cursor-pointer"
                               aria-label={`Delete ${mem.title}`}
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -601,7 +607,7 @@ export function MemoriesView({
               })}
             </div>
           ) : (
-            <div className="divide-y divide-[#A99B8C]/30 bg-[#F3EEE7] border border-[#A99B8C]/40 rounded-2xl overflow-hidden">
+            <div className="divide-y divide-[#E2E8F0] bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden">
               {filteredMemories.map((mem) => {
                 const confirming = confirmDeleteId === mem.id;
                 const style = CATEGORY_SURFACE[mem.category] || CATEGORY_SURFACE.Projects;
@@ -615,7 +621,8 @@ export function MemoriesView({
                       onClick={() => onSelectMemory(mem)}
                       className="text-left min-w-0 flex-1 cursor-pointer"
                     >
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#6B5F52] mb-0.5">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#64748B] mb-0.5">
+                        <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${style.dot}`} aria-hidden="true" />
                         <span className={`font-semibold ${style.label}`}>
                           {mem.category === 'Important' ? 'Important information' : mem.category}
                         </span>
@@ -628,10 +635,10 @@ export function MemoriesView({
                           </>
                         )}
                       </div>
-                      <h3 className="text-[15px] font-semibold text-[#333632] truncate">
+                      <h3 className="text-[15px] font-semibold text-[#0F172A] truncate">
                         {mem.title}
                       </h3>
-                      <p className="text-xs text-[#57524C] truncate mt-0.5">
+                      <p className="text-xs text-[#475569] truncate mt-0.5">
                         {mem.description}
                       </p>
                     </button>
@@ -641,14 +648,14 @@ export function MemoriesView({
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteId(null)}
-                            className="px-2.5 py-1 text-xs font-medium text-[#57524C] hover:bg-[#FAF8F4] rounded-md cursor-pointer"
+                            className="px-2.5 py-1 text-xs font-medium text-[#334155] hover:bg-[#F1F5F9] rounded-md cursor-pointer"
                           >
                             Cancel
                           </button>
                           <button
                             type="button"
                             onClick={() => handleDeleteClick(mem)}
-                            className="px-2.5 py-1 text-xs font-semibold text-[#FAF8F4] bg-[#854B45] hover:bg-[#6E3B36] rounded-md cursor-pointer"
+                            className="px-2.5 py-1 text-xs font-semibold text-white bg-[#BE123C] hover:bg-[#9F1239] rounded-md cursor-pointer"
                           >
                             Delete
                           </button>
@@ -658,7 +665,7 @@ export function MemoriesView({
                           <button
                             type="button"
                             onClick={() => onEditMemory(mem)}
-                            className="p-1.5 rounded-md text-[#57524C] hover:text-[#344C3B] hover:bg-[#FAF8F4]/75 transition-colors cursor-pointer"
+                            className="p-1.5 rounded-md text-[#64748B] hover:text-[#1D5CE5] hover:bg-[#EDF3FF] transition-colors cursor-pointer"
                             aria-label={`Edit ${mem.title}`}
                           >
                             <Pencil className="w-3.5 h-3.5" />
@@ -666,7 +673,7 @@ export function MemoriesView({
                           <button
                             type="button"
                             onClick={() => handleDeleteClick(mem)}
-                            className="p-1.5 rounded-md text-[#57524C] hover:text-[#854B45] hover:bg-[#F1DFDA] transition-colors cursor-pointer"
+                            className="p-1.5 rounded-md text-[#64748B] hover:text-[#BE123C] hover:bg-[#FFF1F2] transition-colors cursor-pointer"
                             aria-label={`Delete ${mem.title}`}
                           >
                             <Trash2 className="w-3.5 h-3.5" />

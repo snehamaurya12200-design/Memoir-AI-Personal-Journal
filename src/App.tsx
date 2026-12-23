@@ -544,7 +544,7 @@ function MemoirWorkspace() {
     return (
       <div className="min-h-screen memoir-canvas-bg flex flex-col items-center justify-center gap-3">
         <MemoirBotanicalMark className="w-11 h-11" variant="forest" />
-        <p className="font-display text-xl text-[#344C3B]">Loading Memoir AI…</p>
+        <p className="font-display text-xl text-[#0F172A]">Loading Memoir AI…</p>
       </div>
     );
   }
@@ -565,31 +565,31 @@ function MemoirWorkspace() {
   const activeNavLabel = NAV_ITEMS.find((n) => n.id === view)?.label || 'Dashboard';
 
   return (
-    <div className="min-h-screen memoir-canvas-bg text-[#333632] flex">
-      {/* Desktop Deep Forest Sidebar */}
-      <aside className="hidden lg:flex w-64 shrink-0 flex-col memoir-sidebar-surface border-r border-[#26392C] sticky top-0 h-screen text-[#FAF8F4]">
-        <div className="px-5 h-16 flex items-center border-b border-[#FAF8F4]/12">
+    <div className="min-h-screen memoir-canvas-bg text-[#0F172A] flex">
+      {/* Crisp Airy Desktop Sidebar */}
+      <aside className="hidden lg:flex w-64 shrink-0 flex-col bg-white border-r border-[#E2E8F0] sticky top-0 h-screen text-[#0F172A]">
+        <div className="px-5 h-16 flex items-center border-b border-[#F1F5F9]">
           <button
             type="button"
             onClick={() => navigateTo('dashboard')}
-            className="flex items-center gap-3 cursor-pointer group focus-visible:outline-[#D5A6A1]"
+            className="flex items-center gap-3 cursor-pointer group"
           >
             <MemoirBotanicalMark
-              variant="ivory"
-              className="w-8 h-8 transition-transform duration-200 group-hover:scale-[1.04]"
+              variant="forest"
+              className="w-8 h-8 transition-transform duration-200 group-hover:scale-[1.05]"
             />
             <div className="text-left leading-none">
-              <span className="block font-display text-[19px] font-medium tracking-tight text-[#FAF8F4]">
+              <span className="block font-display text-[19px] font-medium tracking-tight text-[#0F172A]">
                 Memoir AI
               </span>
-              <span className="block text-[10px] text-[#D5A6A1] mt-1 tracking-wide">
+              <span className="block text-[10px] font-medium text-[#64748B] mt-1 tracking-wide">
                 Personal Journal
               </span>
             </div>
           </button>
         </div>
 
-        <nav className="flex-1 px-3 py-5 space-y-1.5" aria-label="Main navigation">
+        <nav className="flex-1 px-3 py-5 space-y-1" aria-label="Main navigation">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = view === item.id;
@@ -599,24 +599,26 @@ function MemoirWorkspace() {
                 type="button"
                 aria-current={active ? 'page' : undefined}
                 onClick={() => navigateTo(item.id)}
-                className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-[#F1DFDA] ${
+                className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm transition-all duration-150 whitespace-nowrap cursor-pointer ${
                   active
-                    ? 'bg-[#FAF8F4] text-[#344C3B] shadow-[0_6px_16px_-8px_rgba(0,0,0,0.35)]'
-                    : 'text-[#DCE5D9]/88 hover:text-[#FAF8F4] hover:bg-[#FAF8F4]/10'
+                    ? 'bg-[#EDF3FF] text-[#163E96] font-semibold'
+                    : 'text-[#475569] font-medium hover:text-[#0F172A] hover:bg-[#F8FAFC]'
                 }`}
               >
                 <span className="flex items-center gap-2.5">
                   <Icon
                     className={`w-4 h-4 transition-colors ${
-                      active ? 'text-[#344C3B]' : 'text-[#A9BD9F]'
+                      active ? 'text-[#1D5CE5]' : 'text-[#64748B]'
                     }`}
                   />
                   {item.label}
                 </span>
                 {item.id === 'suggestions' && pendingSuggestionsCount > 0 && (
                   <span
-                    className={`font-mono tabular-nums text-xs font-semibold ${
-                      active ? 'text-[#854B45]' : 'text-[#F1DFDA]'
+                    className={`font-mono tabular-nums text-[11px] font-semibold px-1.5 py-0.5 rounded-md ${
+                      active
+                        ? 'bg-[#1D5CE5] text-white'
+                        : 'bg-[#F1F5F9] text-[#1D5CE5]'
                     }`}
                   >
                     {pendingSuggestionsCount}
@@ -627,29 +629,29 @@ function MemoirWorkspace() {
           })}
         </nav>
 
-        <div className="p-3.5 border-t border-[#FAF8F4]/12">
+        <div className="p-3.5 border-t border-[#F1F5F9]">
           <button
             type="button"
             onClick={() => navigateTo('settings')}
-            className="w-full flex items-center gap-3 text-left p-2.5 rounded-xl hover:bg-[#FAF8F4]/10 transition-colors cursor-pointer focus-visible:outline-[#F1DFDA]"
+            className="w-full flex items-center gap-3 text-left p-2.5 rounded-xl hover:bg-[#F8FAFC] transition-colors cursor-pointer"
           >
             {profile?.photoURL ? (
               <img
                 src={profile.photoURL}
                 alt={profile.displayName}
                 referrerPolicy="no-referrer"
-                className="w-9 h-9 rounded-full object-cover border border-[#D5A6A1]/60 shrink-0"
+                className="w-9 h-9 rounded-full object-cover border border-[#E2E8F0] shrink-0"
               />
             ) : (
-              <div className="w-9 h-9 rounded-full bg-[#F1DFDA] text-[#344C3B] text-xs font-semibold flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-full bg-[#EDF3FF] text-[#1D5CE5] text-xs font-bold flex items-center justify-center shrink-0">
                 {(profile?.displayName || user.displayName || 'M').slice(0, 1).toUpperCase()}
               </div>
             )}
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-medium text-[#FAF8F4] truncate">
+              <p className="text-sm font-semibold text-[#0F172A] truncate">
                 {profile?.displayName || user.displayName || 'Account'}
               </p>
-              <p className="text-xs text-[#DCE5D9]/72 truncate">
+              <p className="text-xs text-[#64748B] truncate">
                 {profile?.email || user.email}
               </p>
             </div>
@@ -660,28 +662,28 @@ function MemoirWorkspace() {
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 z-40 lg:hidden bg-[#26392C]/45 backdrop-blur-[2px]"
+          className="fixed inset-0 z-40 lg:hidden bg-[#0F172A]/40 backdrop-blur-[2px]"
           onClick={() => setMobileMenuOpen(false)}
         >
           <aside
-            className="w-68 max-w-[82vw] h-full memoir-sidebar-surface border-r border-[#26392C] flex flex-col animate-memoir-drawer-in text-[#FAF8F4]"
+            className="w-68 max-w-[82vw] h-full bg-white border-r border-[#E2E8F0] flex flex-col animate-memoir-drawer-in text-[#0F172A]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-5 h-16 flex items-center justify-between border-b border-[#FAF8F4]/12">
+            <div className="px-5 h-16 flex items-center justify-between border-b border-[#F1F5F9]">
               <div className="flex items-center gap-2.5">
-                <MemoirBotanicalMark variant="ivory" className="w-8 h-8" />
-                <span className="font-display text-lg font-medium text-[#FAF8F4]">Memoir AI</span>
+                <MemoirBotanicalMark variant="forest" className="w-8 h-8" />
+                <span className="font-display text-lg font-medium text-[#0F172A]">Memoir AI</span>
               </div>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                className="p-1.5 text-[#DCE5D9] hover:text-[#FAF8F4] rounded-lg cursor-pointer"
+                className="p-1.5 text-[#64748B] hover:text-[#0F172A] rounded-lg cursor-pointer"
                 aria-label="Close navigation"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <nav className="flex-1 p-3 space-y-1.5" aria-label="Mobile navigation">
+            <nav className="flex-1 p-3 space-y-1" aria-label="Mobile navigation">
               {NAV_ITEMS.map((item) => {
                 const Icon = item.icon;
                 const active = view === item.id;
@@ -691,20 +693,22 @@ function MemoirWorkspace() {
                     type="button"
                     aria-current={active ? 'page' : undefined}
                     onClick={() => navigateTo(item.id)}
-                    className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium cursor-pointer transition-colors ${
+                    className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm cursor-pointer transition-colors ${
                       active
-                        ? 'bg-[#FAF8F4] text-[#344C3B]'
-                        : 'text-[#DCE5D9]/88 hover:bg-[#FAF8F4]/10'
+                        ? 'bg-[#EDF3FF] text-[#163E96] font-semibold'
+                        : 'text-[#475569] font-medium hover:bg-[#F8FAFC]'
                     }`}
                   >
                     <span className="flex items-center gap-2.5">
-                      <Icon className={`w-4 h-4 ${active ? 'text-[#344C3B]' : 'text-[#A9BD9F]'}`} />
+                      <Icon
+                        className={`w-4 h-4 ${active ? 'text-[#1D5CE5]' : 'text-[#64748B]'}`}
+                      />
                       {item.label}
                     </span>
                     {item.id === 'suggestions' && pendingSuggestionsCount > 0 && (
                       <span
-                        className={`font-mono tabular-nums text-xs font-semibold ${
-                          active ? 'text-[#854B45]' : 'text-[#F1DFDA]'
+                        className={`font-mono tabular-nums text-[11px] font-semibold px-1.5 py-0.5 rounded-md ${
+                          active ? 'bg-[#1D5CE5] text-white' : 'bg-[#F1F5F9] text-[#1D5CE5]'
                         }`}
                       >
                         {pendingSuggestionsCount}
@@ -714,20 +718,20 @@ function MemoirWorkspace() {
                 );
               })}
             </nav>
-            <div className="p-4 border-t border-[#FAF8F4]/12">
+            <div className="p-4 border-t border-[#F1F5F9]">
               <button
                 type="button"
                 onClick={() => navigateTo('settings')}
-                className="w-full flex items-center gap-3 text-left p-2 rounded-xl hover:bg-[#FAF8F4]/10 transition-colors cursor-pointer"
+                className="w-full flex items-center gap-3 text-left p-2 rounded-xl hover:bg-[#F8FAFC] transition-colors cursor-pointer"
               >
-                <div className="w-8 h-8 rounded-full bg-[#F1DFDA] text-[#344C3B] text-xs font-semibold flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-full bg-[#EDF3FF] text-[#1D5CE5] text-xs font-bold flex items-center justify-center shrink-0">
                   {(profile?.displayName || user.displayName || 'M').slice(0, 1).toUpperCase()}
                 </div>
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-[#FAF8F4] truncate">
+                  <p className="text-sm font-semibold text-[#0F172A] truncate">
                     {profile?.displayName || user.displayName || 'Account'}
                   </p>
-                  <p className="text-xs text-[#DCE5D9]/72 truncate">
+                  <p className="text-xs text-[#64748B] truncate">
                     {profile?.email || user.email}
                   </p>
                 </div>
@@ -739,21 +743,21 @@ function MemoirWorkspace() {
 
       {/* Main Content Shell */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Contextual Soft Cream Top Bar */}
-        <header className="sticky top-0 z-30 h-16 px-4 sm:px-8 bg-[#F3EEE7]/88 backdrop-blur-md border-b border-[#A99B8C]/28 flex items-center justify-between gap-3">
+        {/* Frosted Porcelain Top Bar */}
+        <header className="sticky top-0 z-30 h-16 px-4 sm:px-8 bg-white/82 backdrop-blur-md border-b border-[#E2E8F0] flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden p-2 -ml-2 text-[#344C3B] hover:bg-[#E8E0D5] rounded-lg cursor-pointer"
+              className="lg:hidden p-2 -ml-2 text-[#334155] hover:bg-[#F1F5F9] rounded-lg cursor-pointer"
               aria-label="Open navigation menu"
             >
               <Menu className="w-5 h-5" />
             </button>
             <div className="flex items-center gap-2 text-sm min-w-0">
-              <span className="text-[#6B5F52] hidden sm:inline">Memoir AI</span>
-              <span className="text-[#A99B8C] hidden sm:inline">/</span>
-              <span className="font-display text-base font-medium text-[#344C3B] truncate">
+              <span className="text-[#64748B] hidden sm:inline font-medium">Memoir AI</span>
+              <span className="text-[#CBD5E1] hidden sm:inline">/</span>
+              <span className="font-display text-base font-semibold text-[#0F172A] truncate">
                 {activeNavLabel}
               </span>
             </div>
@@ -763,12 +767,12 @@ function MemoirWorkspace() {
             <button
               type="button"
               onClick={() => setCommandPaletteOpen(true)}
-              className="inline-flex items-center gap-2 px-3 py-2 text-xs sm:text-sm text-[#57524C] hover:text-[#344C3B] bg-[#FAF8F4] hover:bg-white border border-[#A99B8C]/38 hover:border-[#879B83] rounded-xl transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-3 py-2 text-xs sm:text-sm text-[#475569] hover:text-[#0F172A] bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E2E8F0] rounded-xl transition-colors cursor-pointer"
               aria-label="Quick search"
             >
-              <Search className="w-4 h-4 text-[#4E634B]" />
+              <Search className="w-4 h-4 text-[#64748B]" />
               <span className="hidden md:inline">Search archive…</span>
-              <kbd className="hidden sm:inline font-mono text-[10px] text-[#6B5F52] bg-[#F3EEE7] border border-[#A99B8C]/35 rounded px-1.5 py-0.5 leading-none">
+              <kbd className="hidden sm:inline font-mono text-[10px] font-semibold text-[#475569] bg-white border border-[#E2E8F0] rounded px-1.5 py-0.5 leading-none">
                 ⌘K
               </kbd>
             </button>
@@ -776,9 +780,9 @@ function MemoirWorkspace() {
             <button
               type="button"
               onClick={openNewMemoryModal}
-              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-sm font-medium text-[#FAF8F4] bg-[#344C3B] hover:bg-[#26392C] rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-[0_4px_12px_-4px_rgba(52,76,59,0.45)]"
+              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 text-sm font-semibold text-white bg-[#1D5CE5] hover:bg-[#1648B8] rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-[0_6px_16px_-6px_rgba(29,92,229,0.45)]"
             >
-              <Plus className="w-4 h-4 text-[#F1DFDA]" />
+              <Plus className="w-4 h-4" />
               <span className="hidden sm:inline">New memory</span>
               <span className="sm:hidden">New</span>
             </button>
@@ -941,8 +945,8 @@ function MemoirWorkspace() {
           role="status"
           className={`fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl text-sm font-medium shadow-lg border transition-all animate-memoir-modal-in ${
             toast.tone === 'error'
-              ? 'bg-[#F1DFDA] border-[#D5A6A1] text-[#6E3B36]'
-              : 'bg-[#344C3B] border-[#26392C] text-[#FAF8F4]'
+              ? 'bg-[#BE123C] border-[#9F1239] text-white'
+              : 'bg-[#0F172A] border-[#1E293B] text-white'
           }`}
         >
           {toast.text}

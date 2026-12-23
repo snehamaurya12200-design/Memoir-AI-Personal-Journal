@@ -5,31 +5,28 @@
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  /* Exact Botanical Palette */
-  --color-ivory: #FAF8F4;
-  --color-cream: #F3EEE7;
-  --color-cream-deep: #E8E0D5;
-  --color-sage: #879B83;
-  --color-sage-mist: #E7EDE5;
-  --color-sage-soft: #DCE5D9;
-  --color-sage-dark: #4E634B;
-  --color-forest: #344C3B;
-  --color-forest-deep: #26392C;
-  --color-forest-mid: #3E5946;
-  --color-rose: #D5A6A1;
-  --color-rose-deep: #854B45;
-  --color-blush: #F1DFDA;
-  --color-blush-soft: #F7ECE8;
-  --color-taupe: #A99B8C;
-  --color-taupe-dark: #6B5F52;
-  --color-charcoal: #333632;
+  /* Porcelain, Ink Slate & Ocean Blue Palette */
+  --color-canvas: #F7F8FB;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F1F4F9;
+  --color-border: #E2E8F0;
+  --color-ink: #0F172A;
+  --color-ink-secondary: #334155;
+  --color-ink-muted: #64748B;
+  --color-accent: #1D5CE5;
+  --color-accent-hover: #1648B8;
+  --color-accent-soft: #EDF3FF;
+  --color-accent-border: #C7DBFF;
+  --color-teal: #0F766E;
+  --color-amber: #B45309;
+  --color-rose: #BE123C;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-ivory);
-    color: var(--color-charcoal);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
     scroll-behavior: smooth;
   }
 
@@ -43,7 +40,7 @@
   input:focus-visible,
   textarea:focus-visible,
   select:focus-visible {
-    outline: 2px solid #344C3B;
+    outline: 2px solid #1D5CE5;
     outline-offset: 2px;
   }
 }
@@ -52,7 +49,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Warm taupe-ivory scrollbars */
+/* Clean minimal scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -63,61 +60,65 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(169, 155, 140, 0.55);
+  background: rgba(15, 23, 42, 0.16);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(135, 155, 131, 0.78);
+  background: rgba(29, 92, 229, 0.4);
 }
 
-/* Subtle Layered Botanical Surfaces */
+/* Airy Porcelain & Ocean Blue Surfaces */
 .memoir-canvas-bg {
-  background-color: #FAF8F4;
+  background-color: #F7F8FB;
   background-image:
-    radial-gradient(ellipse 72% 48% at 96% 0%, rgba(241, 223, 218, 0.55) 0%, rgba(241, 223, 218, 0) 70%),
-    radial-gradient(ellipse 58% 44% at 14% 100%, rgba(135, 155, 131, 0.14) 0%, rgba(135, 155, 131, 0) 72%);
+    radial-gradient(ellipse 65% 42% at 92% 0%, rgba(219, 234, 254, 0.55) 0%, rgba(219, 234, 254, 0) 68%),
+    radial-gradient(ellipse 52% 40% at 8% 100%, rgba(224, 242, 254, 0.45) 0%, rgba(224, 242, 254, 0) 70%);
 }
 
 .memoir-forest-surface {
-  background-color: #344C3B;
+  background-color: #163E96;
   background-image:
-    radial-gradient(ellipse 78% 95% at 88% 12%, rgba(135, 155, 131, 0.34) 0%, rgba(135, 155, 131, 0) 62%),
-    radial-gradient(ellipse 55% 75% at 12% 100%, rgba(213, 166, 161, 0.18) 0%, rgba(213, 166, 161, 0) 68%),
-    linear-gradient(145deg, #2D4334 0%, #344C3B 58%, #3B5542 100%);
+    radial-gradient(ellipse 70% 90% at 96% 8%, rgba(96, 165, 250, 0.42) 0%, rgba(96, 165, 250, 0) 60%),
+    radial-gradient(ellipse 55% 75% at 4% 100%, rgba(14, 116, 144, 0.36) 0%, rgba(14, 116, 144, 0) 65%),
+    linear-gradient(135deg, #102D6E 0%, #1D5CE5 62%, #2563EB 100%);
 }
 
 .memoir-sidebar-surface {
-  background-color: #2B3F31;
-  background-image:
-    radial-gradient(ellipse 130% 42% at 50% 0%, rgba(135, 155, 131, 0.2) 0%, rgba(135, 155, 131, 0) 70%),
-    radial-gradient(ellipse 120% 32% at 50% 100%, rgba(213, 166, 161, 0.14) 0%, rgba(213, 166, 161, 0) 72%),
-    linear-gradient(180deg, #2B3F31 0%, #344C3B 100%);
+  background-color: #FFFFFF;
 }
 
-.memoir-sage-surface {
-  background-color: #E7EDE5;
-  background-image:
-    linear-gradient(135deg, #EDF2EB 0%, #E4ECE2 100%);
+.memoir-mint-surface {
+  background-color: #EDF3FF;
+  background-image: linear-gradient(135deg, #F5F8FF 0%, #E7F0FF 100%);
 }
 
-.memoir-blush-surface {
-  background-color: #F1DFDA;
-  background-image:
-    linear-gradient(135deg, #F6E9E5 0%, #EED9D3 100%);
+.memoir-peach-surface {
+  background-color: #FFF7F5;
+  background-image: linear-gradient(135deg, #FFFFFF 0%, #FFF1F2 100%);
+}
+
+.memoir-butter-surface {
+  background-color: #F8FAFC;
+  background-image: linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 100%);
+}
+
+.memoir-emerald-surface {
+  background-color: #1D5CE5;
+  background-image: linear-gradient(135deg, #2563EB 0%, #1648B8 100%);
 }
 
 .memoir-dropzone-surface {
-  background-color: #F3EEE7;
+  background-color: #FFFFFF;
   background-image:
-    radial-gradient(ellipse 75% 85% at 18% 20%, rgba(135, 155, 131, 0.19) 0%, rgba(135, 155, 131, 0) 68%),
-    radial-gradient(ellipse 68% 85% at 88% 82%, rgba(213, 166, 161, 0.26) 0%, rgba(213, 166, 161, 0) 70%);
+    radial-gradient(ellipse 68% 82% at 12% 18%, rgba(219, 234, 254, 0.55) 0%, rgba(219, 234, 254, 0) 68%),
+    radial-gradient(ellipse 62% 82% at 90% 85%, rgba(204, 251, 241, 0.4) 0%, rgba(204, 251, 241, 0) 68%);
 }
 
 .memoir-chat-empty-wash {
   background-image:
-    radial-gradient(ellipse 60% 55% at 50% 32%, rgba(135, 155, 131, 0.18) 0%, rgba(135, 155, 131, 0) 70%),
-    radial-gradient(ellipse 46% 42% at 74% 68%, rgba(213, 166, 161, 0.2) 0%, rgba(213, 166, 161, 0) 72%);
+    radial-gradient(ellipse 56% 52% at 50% 24%, rgba(219, 234, 254, 0.48) 0%, rgba(219, 234, 254, 0) 70%),
+    radial-gradient(ellipse 40% 38% at 82% 76%, rgba(204, 251, 241, 0.32) 0%, rgba(204, 251, 241, 0) 72%);
 }
 
 /* Signature Motion */

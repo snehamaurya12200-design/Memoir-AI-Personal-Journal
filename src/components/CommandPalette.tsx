@@ -269,31 +269,31 @@ export function CommandPalette({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4 bg-[#26392C]/42 backdrop-blur-[3px]"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4 bg-[#0F172A]/40 backdrop-blur-[3px]"
       role="dialog"
       aria-modal="true"
       aria-label="Quick search and jump"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl bg-[#FAF8F4] border border-[#A99B8C]/45 rounded-2xl shadow-[0_28px_72px_-20px_rgba(38,57,44,0.36)] overflow-hidden animate-memoir-modal-in"
+        className="w-full max-w-xl bg-white border border-[#E2E8F0] rounded-2xl shadow-[0_28px_72px_-20px_rgba(15,23,42,0.28)] overflow-hidden animate-memoir-modal-in"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDown}
       >
-        <div className="flex items-center gap-3 px-4 py-3.5 bg-[#F3EEE7] border-b border-[#A99B8C]/30">
-          <Search className="w-4 h-4 text-[#4E634B] shrink-0" />
+        <div className="flex items-center gap-3 px-4 py-3.5 bg-[#F8FAFC] border-b border-[#E2E8F0]">
+          <Search className="w-4 h-4 text-[#1D5CE5] shrink-0" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search memories, documents, or jump to an action…"
-            className="flex-1 bg-transparent text-sm text-[#333632] placeholder:text-[#6B5F52] focus:outline-none"
+            className="flex-1 bg-transparent text-sm text-[#0F172A] placeholder:text-[#64748B] focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
-            className="font-mono text-[11px] text-[#6B5F52] hover:text-[#344C3B] px-1.5 py-0.5 rounded bg-[#FAF8F4] border border-[#A99B8C]/40 cursor-pointer"
+            className="font-mono text-[11px] font-medium text-[#475569] hover:bg-[#E2E8F0]/60 px-1.5 py-0.5 rounded bg-white border border-[#E2E8F0] cursor-pointer"
           >
             Esc
           </button>
@@ -301,7 +301,7 @@ export function CommandPalette({
 
         <div ref={listRef} className="max-h-[58vh] overflow-y-auto p-2 space-y-1">
           {items.length === 0 ? (
-            <p className="py-10 text-center text-sm text-[#6B5F52]">
+            <p className="py-10 text-center text-sm text-[#64748B]">
               No matching memories or actions.
             </p>
           ) : (
@@ -313,7 +313,7 @@ export function CommandPalette({
               return (
                 <React.Fragment key={item.id}>
                   {showSection && (
-                    <p className="px-3 pt-2.5 pb-1 text-[11px] font-semibold tracking-wide text-[#6B5F52]">
+                    <p className="px-3 pt-2.5 pb-1 text-[11px] font-semibold tracking-wide text-[#64748B]">
                       {item.section}
                     </p>
                   )}
@@ -324,14 +324,14 @@ export function CommandPalette({
                     onClick={item.onSelect}
                     className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-left transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-[#344C3B] text-[#FAF8F4]'
-                        : 'text-[#333632] hover:bg-[#F3EEE7]'
+                        ? 'bg-[#EDF3FF] text-[#163E96]'
+                        : 'text-[#0F172A] hover:bg-[#F8FAFC]'
                     }`}
                   >
                     <span className="flex items-center gap-3 min-w-0">
                       <Icon
                         className={`w-4 h-4 shrink-0 ${
-                          isActive ? 'text-[#D5A6A1]' : 'text-[#4E634B]'
+                          isActive ? 'text-[#1D5CE5]' : 'text-[#64748B]'
                         }`}
                       />
                       <span className="min-w-0">
@@ -339,7 +339,7 @@ export function CommandPalette({
                         {item.subtitle && (
                           <span
                             className={`block text-xs truncate ${
-                              isActive ? 'text-[#DCE5D9]' : 'text-[#6B5F52]'
+                              isActive ? 'text-[#1D5CE5]/80' : 'text-[#64748B]'
                             }`}
                           >
                             {item.subtitle}
@@ -347,7 +347,7 @@ export function CommandPalette({
                         )}
                       </span>
                     </span>
-                    {isActive && <ArrowRight className="w-3.5 h-3.5 text-[#F1DFDA] shrink-0" />}
+                    {isActive && <ArrowRight className="w-3.5 h-3.5 text-[#1D5CE5] shrink-0" />}
                   </button>
                 </React.Fragment>
               );
@@ -355,8 +355,8 @@ export function CommandPalette({
           )}
         </div>
 
-        <div className="px-4 py-2.5 border-t border-[#A99B8C]/30 bg-[#F3EEE7] flex items-center justify-between text-[11px] text-[#6B5F52]">
-          <span className="tabular-nums">
+        <div className="px-4 py-2.5 border-t border-[#E2E8F0] bg-[#F8FAFC] flex items-center justify-between text-[11px] text-[#64748B]">
+          <span className="tabular-nums font-medium">
             {memories.length} {memories.length === 1 ? 'memory' : 'memories'} · {documents.length}{' '}
             {documents.length === 1 ? 'document' : 'documents'}
           </span>
